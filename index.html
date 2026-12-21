@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StaffDesk demo: разбор заявок из Telegram</title>
+    <meta
+      name="description"
+      content="Публичное демо StaffDesk: парсер Telegram заявок, дедупликация, матчинг кандидатов и воронка проверки. Данные вымышленные."
+    />
+    <meta property="og:title" content="StaffDesk demo" />
+    <meta
+      property="og:description"
+      content="Посмотрите, как StaffDesk разбирает заявку из Telegram и подбирает кандидатов."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/demo.css" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("staffdesk-demo-theme") || "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержанию</a>
+    <div class="app-shell">
+      <nav class="topbar" id="topbar" hidden>
+        <div class="topbar-inner">
+          <a href="#/" class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M2 11V3h2.4c1.7 0 2.7.9 2.7 2.2 0 .9-.5 1.6-1.2 1.9L8.4 11H6.5L4 8.2H4.4V11H2Zm1.9-4.3h.6c.8 0 1.2-.4 1.2-1s-.4-1-1.2-1h-.6v2Z" fill="currentColor"/>
+                <path d="M9.4 3H11l2.1 8H11.3l-.4-1.5H8.8L8.4 11H6.6L9.4 3Zm.3 5h1.5L10.4 5.3 9.7 8Z" fill="currentColor" opacity="0.92"/>
+              </svg>
+            </div>
+            <strong class="brand-title">StaffDesk</strong>
+          </a>
+          <div class="nav-links desktop-only" id="nav-links"></div>
+          <div class="nav-spacer desktop-only"></div>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему"></button>
+          <a href="#/" class="btn secondary desktop-only">О демо</a>
+          <button
+            type="button"
+            class="menu-toggle mobile-only"
+            id="menu-toggle"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+      <main class="app-main" id="main"></main>
+      <footer class="site-footer">
+        <span>StaffDesk demo. Все заявки, кандидаты и каналы вымышлены.</span>
+        <span>
+          <a href="#/privacy">Конфиденциальность</a>
+          ·
+          <a href="#/terms">Условия демо</a>
+        </span>
+      </footer>
+    </div>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
